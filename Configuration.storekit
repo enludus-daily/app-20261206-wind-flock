@@ -1,0 +1,35 @@
+{
+  "identifier": "1A5E0029",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "480",
+      "familyShareable": true,
+      "internalID": "D5F00029-0001",
+      "localizations": [
+        {
+          "description": "旅が 4 本・過去 30 日の旅・羽の色・のんびり",
+          "displayName": "わたりかぜ Pro",
+          "locale": "ja"
+        },
+        {
+          "description": "4 journeys, 30 past days, plumage, relaxed mode",
+          "displayName": "Flockwind Pro",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.enludus.daily.029.pro",
+      "referenceName": "Flockwind Pro",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "ja_JP",
+    "_storefront": "JPN"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

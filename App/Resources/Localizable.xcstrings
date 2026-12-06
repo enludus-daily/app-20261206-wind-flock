@@ -1,42 +1,1751 @@
 {
   "sourceLanguage": "ja",
   "strings": {
-    "はじめる": {
+    "%@ で Pro にする": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start"
+            "value": "Get Pro for %@"
           }
         }
       }
     },
-    "リセット": {
+    "%@ の旅": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset"
+            "value": "Journey of %@"
           }
         }
       }
     },
-    "1 たす": {
+    "%d / 7 区間目から": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add 1"
+            "value": "Resume at leg %d of 7"
           }
         }
       }
     },
-    "回数 %lld": {
+    "%d 区間目へ。群れは %d 羽": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Count %lld"
+            "value": "On to leg %d. %d birds in the flock"
+          }
+        }
+      }
+    },
+    "%d 日つづけて": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d-day streak"
+          }
+        }
+      }
+    },
+    "%d 日つづけて旅をしています": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d-day journey streak"
+          }
+        }
+      }
+    },
+    "%d 羽": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d birds"
+          }
+        }
+      }
+    },
+    "%d 羽が着いた": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d birds arrived"
+          }
+        }
+      }
+    },
+    "1 回の買い切り。広告もサブスクもありません": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One purchase. No ads, no subscription"
+          }
+        }
+      }
+    },
+    "12 羽の群れを、7 つの空をこえて南の湖へ。風の数には限りがあります": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lead 12 birds across 7 skies to the southern lake. Winds are limited"
+          }
+        }
+      }
+    },
+    "12 羽の群れを、南の湖へ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lead 12 birds to the southern lake"
+          }
+        }
+      }
+    },
+    "2 つのかたまり": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two bunches"
+          }
+        }
+      }
+    },
+    "Pro で使えます": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available with Pro"
+          }
+        }
+      }
+    },
+    "Pro をお使いいただき、ありがとうございます": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanks for supporting Flockwind"
+          }
+        }
+      }
+    },
+    "Pro を見る": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See Pro"
+          }
+        }
+      }
+    },
+    "Pro（購入済み）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro (purchased)"
+          }
+        }
+      }
+    },
+    "V 字": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V shape"
+          }
+        }
+      }
+    },
+    "「上」「下」の風を通った群れは、ななめに 1 段動く。「追い風」は 2 マス進む": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up and Down move a bunch one row diagonally. Tailwind carries it two cells"
+          }
+        }
+      }
+    },
+    "あと少しで全員": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost everyone"
+          }
+        }
+      }
+    },
+    "ありがとうございます！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you!"
+          }
+        }
+      }
+    },
+    "いまは購入できません": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchases aren't available right now"
+          }
+        }
+      }
+    },
+    "このまま今日の旅（7 区間）へ出られます": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next up: today's 7-leg journey"
+          }
+        }
+      }
+    },
+    "それで OK。下の「飛ばす」で群れを放そう": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's it. Tap Fly below to release the flock"
+          }
+        }
+      }
+    },
+    "つづき（%d / 7 区間目）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue (leg %d of 7)"
+          }
+        }
+      }
+    },
+    "ななめの列": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slanting line"
+          }
+        }
+      }
+    },
+    "のんびりモード": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relaxed mode"
+          }
+        }
+      }
+    },
+    "のんびり（風も巻き戻しも無制限）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relaxed (unlimited winds & rewinds)"
+          }
+        }
+      }
+    },
+    "はぐれた %d 羽が空で待っています。群れを通らせて拾おう": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d lost birds are waiting. Fly through them to pick them up"
+          }
+        }
+      }
+    },
+    "はぐれた %d 羽は、次の空で待っています。通れば群れに戻ります": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %d lost birds will wait in the next sky. Fly through to get them back"
+          }
+        }
+      }
+    },
+    "はぐれた鳥は次の空で待っている。通れば群れに戻る": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lost birds wait in the next sky. Fly through to bring them back"
+          }
+        }
+      }
+    },
+    "はじめての風": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your first wind"
+          }
+        }
+      }
+    },
+    "はじめての風を置く": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place your first wind"
+          }
+        }
+      }
+    },
+    "ばらけた群れ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loose flock"
+          }
+        }
+      }
+    },
+    "ほかの 3 つの旅と、過去 30 日の旅を見る": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See 3 more journeys and the last 30 days"
+          }
+        }
+      }
+    },
+    "ほかの旅へ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More journeys"
+          }
+        }
+      }
+    },
+    "まだ出会っていない": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not met yet"
+          }
+        }
+      }
+    },
+    "もう一度タップすると「下へ」に変わります": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap again to turn it into Down"
+          }
+        }
+      }
+    },
+    "わたりかぜ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flockwind"
+          }
+        }
+      }
+    },
+    "わたりかぜ Pro": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flockwind Pro"
+          }
+        }
+      }
+    },
+    "タップで風。もう一度で向きが変わる": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap for wind. Tap again to turn it"
+          }
+        }
+      }
+    },
+    "タップ：上 → 下 → 追い風": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap: up → down → tail"
+          }
+        }
+      }
+    },
+    "ホームへ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        }
+      }
+    },
+    "ホームへ戻る": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to home"
+          }
+        }
+      }
+    },
+    "上の段の群れは、このままだと休み場の上を通りすぎる。光るマスをタップして「下へ」の風を置こう": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The top bunch will fly over the rest stop. Tap the glowing cell to place a Down wind"
+          }
+        }
+      }
+    },
+    "上へ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up"
+          }
+        }
+      }
+    },
+    "上・下の風を通った群れはななめに 1 段動き、追い風は 2 マス進みます。置ける風の数には限りがあります。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up and Down shift a bunch one row; a tailwind carries it two cells. Winds are limited."
+          }
+        }
+      }
+    },
+    "上昇気流のマスは、いつも上へ運びます": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thermals always lift birds up"
+          }
+        }
+      }
+    },
+    "上昇気流は、置かなくても上へ運ぶ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thermals lift birds up on their own"
+          }
+        }
+      }
+    },
+    "下へ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down"
+          }
+        }
+      }
+    },
+    "今日の旅": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's journey"
+          }
+        }
+      }
+    },
+    "今日の旅に出る": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start today's journey"
+          }
+        }
+      }
+    },
+    "今日の旅へ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To today's journey"
+          }
+        }
+      }
+    },
+    "今日の旅・はじめての渡り・続けた日・鳥の図鑑は、ずっと無料です。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's journey, First Migration, your streak and the bird guide stay free forever."
+          }
+        }
+      }
+    },
+    "今日は %d 羽を南の湖へ連れていきました。明日は別の鳥と別の空です": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You brought %d birds to the southern lake today. New birds and skies tomorrow"
+          }
+        }
+      }
+    },
+    "全員そろって、迷い鳥も拾えた": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone made it, strays too"
+          }
+        }
+      }
+    },
+    "全員そろって着いた": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone made it"
+          }
+        }
+      }
+    },
+    "出会った鳥": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birds you've met"
+          }
+        }
+      }
+    },
+    "出会った鳥 %d / %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met %d of %d"
+          }
+        }
+      }
+    },
+    "前の区間ではぐれた鳥。通ると群れに戻る": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birds lost last leg. Fly through to bring them back"
+          }
+        }
+      }
+    },
+    "効果音": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound effects"
+          }
+        }
+      }
+    },
+    "北の湿地": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Northern marsh"
+          }
+        }
+      }
+    },
+    "午後": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afternoon"
+          }
+        }
+      }
+    },
+    "南の湖": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Southern lake"
+          }
+        }
+      }
+    },
+    "南の湖に着いた！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home at the southern lake!"
+          }
+        }
+      }
+    },
+    "南へ着いた鳥": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birds home"
+          }
+        }
+      }
+    },
+    "右の端の緑の帯が休み場。その段から抜けた鳥だけが着く": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only birds leaving through the green band on the right make it"
+          }
+        }
+      }
+    },
+    "右の端の緑の帯（休み場）の段から抜けた鳥だけが着く": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only birds leaving through the green band on the right arrive"
+          }
+        }
+      }
+    },
+    "夕方": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evening"
+          }
+        }
+      }
+    },
+    "夕方の海岸": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evening coast"
+          }
+        }
+      }
+    },
+    "夜明け": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dawn"
+          }
+        }
+      }
+    },
+    "大きな川": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The wide river"
+          }
+        }
+      }
+    },
+    "山あいの峠": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mountain pass"
+          }
+        }
+      }
+    },
+    "山には置けません": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can't place wind on a mountain"
+          }
+        }
+      }
+    },
+    "山にぶつかると、その場で 1 段上がる": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hitting a mountain lifts the bunch one row in place"
+          }
+        }
+      }
+    },
+    "巻き戻し": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rewinds"
+          }
+        }
+      }
+    },
+    "巻き戻して置き直すこともできます（この旅であと %d 回）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Or rewind and try again (%d left this journey)"
+          }
+        }
+      }
+    },
+    "巻き戻しは 1 つの旅に 2 回。7 つの空をこえて、何羽で南の湖に着けるか": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two rewinds per journey. How many of the 12 reach the southern lake?"
+          }
+        }
+      }
+    },
+    "巻き戻しました。風を置き直そう（この旅であと %d 回）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rewound. Rearrange the winds (%d left this journey)"
+          }
+        }
+      }
+    },
+    "巻き戻す": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rewind"
+          }
+        }
+      }
+    },
+    "復元しました": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restored"
+          }
+        }
+      }
+    },
+    "復元できる購入はありませんでした": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No purchases to restore"
+          }
+        }
+      }
+    },
+    "忙しかった日の鳥にも、あとから会える": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meet the birds from days you missed"
+          }
+        }
+      }
+    },
+    "承認を待っています": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for approval"
+          }
+        }
+      }
+    },
+    "拾った": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rescued"
+          }
+        }
+      }
+    },
+    "拾った迷い鳥": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strays rescued"
+          }
+        }
+      }
+    },
+    "振動": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptics"
+          }
+        }
+      }
+    },
+    "旅が 1 → 4 本（21 の空が増える）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 → 4 set journeys (21 more skies)"
+          }
+        }
+      }
+    },
+    "旅の %d 区間目 / 7": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leg %d of 7"
+          }
+        }
+      }
+    },
+    "旅の一覧": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journeys"
+          }
+        }
+      }
+    },
+    "旅の地図": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route"
+          }
+        }
+      }
+    },
+    "旅の結果：%d / 12 羽": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journey: %d of 12 birds"
+          }
+        }
+      }
+    },
+    "旅をした日": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journey days"
+          }
+        }
+      }
+    },
+    "日暮れ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dusk"
+          }
+        }
+      }
+    },
+    "明日は別の鳥と、別の 7 つの空です": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow brings new birds and seven new skies"
+          }
+        }
+      }
+    },
+    "星 %d / 3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d of 3 stars"
+          }
+        }
+      }
+    },
+    "昼": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noon"
+          }
+        }
+      }
+    },
+    "最高 %d 羽": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best: %d"
+          }
+        }
+      }
+    },
+    "朝": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning"
+          }
+        }
+      }
+    },
+    "朝の草原": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning meadow"
+          }
+        }
+      }
+    },
+    "朝焼け・月夜・若葉・金の羽": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunrise, moonlight, new leaf, golden"
+          }
+        }
+      }
+    },
+    "次の空へ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next sky"
+          }
+        }
+      }
+    },
+    "次は %@。群れは %d 羽": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next: %@. %d birds in the flock"
+          }
+        }
+      }
+    },
+    "次へ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "毎日の旅か、ほかの旅でやってきます": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrives on a daily or set journey"
+          }
+        }
+      }
+    },
+    "毎日の旅で、まだ出会っていない鳥がやってきます": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New kinds of birds arrive on daily journeys"
+          }
+        }
+      }
+    },
+    "毎日の旅で、日ごとにちがう鳥の群れを導きます": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each day's journey brings a different kind of bird"
+          }
+        }
+      }
+    },
+    "決まった 4 つの旅と、毎日の旅": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four set journeys, plus a new one every day"
+          }
+        }
+      }
+    },
+    "海をわたる・峠をこえる・島づたいに。どの空も全員で着ける": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over the sea, through the passes, island hopping. Every sky can be cleared with all 12"
+          }
+        }
+      }
+    },
+    "渡りの季節": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Migration season"
+          }
+        }
+      }
+    },
+    "渡り鳥の群れは、左から右へまっすぐ飛ぶ。自分では向きを変えない": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flock flies straight from left to right. It never turns on its own"
+          }
+        }
+      }
+    },
+    "渡り鳥は左から右へまっすぐ飛び、自分では曲がりません。7 つの空をこえて、何羽で着けるか。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flock flies straight from left to right and never turns on its own. Cross seven skies — how many will make it?"
+          }
+        }
+      }
+    },
+    "田んぼの里": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rice-field village"
+          }
+        }
+      }
+    },
+    "着いた": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrived"
+          }
+        }
+      }
+    },
+    "空のこわいもの": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dangers"
+          }
+        }
+      }
+    },
+    "空のマスをタップして風を置く。もう一度で向きが変わる：上 → 下 → 追い風 → 外す": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a cell to place wind. Tap again to turn it: up → down → tailwind → off"
+          }
+        }
+      }
+    },
+    "空の盤。休み場は右の端の %d〜%d 段目。置いた風 %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sky board. Rest stop: rows %d to %d on the right. Winds placed: %d"
+          }
+        }
+      }
+    },
+    "空へ出る": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take off"
+          }
+        }
+      }
+    },
+    "置ける風 あと %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Winds left: %d"
+          }
+        }
+      }
+    },
+    "置ける風の数を気にせず、景色を楽しむ旅": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enjoy the view without counting winds"
+          }
+        }
+      }
+    },
+    "置ける風はここまで。どれかをタップして回すか、外そう": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No winds left. Tap one to turn or remove it"
+          }
+        }
+      }
+    },
+    "群れ %d 羽": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flock: %d birds"
+          }
+        }
+      }
+    },
+    "群れが散ってしまった": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flock scattered"
+          }
+        }
+      }
+    },
+    "群れが減ってしまった": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flock got smaller"
+          }
+        }
+      }
+    },
+    "羽の色": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plumage"
+          }
+        }
+      }
+    },
+    "羽の色 4 つ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 plumage colors"
+          }
+        }
+      }
+    },
+    "記録はこの端末の中だけに保存します。集めて送ることはありません。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your progress stays on this device. Nothing is collected or sent."
+          }
+        }
+      }
+    },
+    "設定": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "読み込み中…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading…"
+          }
+        }
+      }
+    },
+    "購入できませんでした。時間をおいてもう一度": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchase failed. Please try again later"
+          }
+        }
+      }
+    },
+    "購入を復元": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore purchases"
+          }
+        }
+      }
+    },
+    "迷い鳥 %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lost birds: %d"
+          }
+        }
+      }
+    },
+    "追い風": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailwind"
+          }
+        }
+      }
+    },
+    "通りすぎ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overshot"
+          }
+        }
+      }
+    },
+    "通信のよい所で、あとで開き直してください。今日の旅はそのまま遊べます": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again later with a connection. Today's journey is still free to play"
+          }
+        }
+      }
+    },
+    "遊び方": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to play"
+          }
+        }
+      }
+    },
+    "過去 30 日の旅": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last 30 days of journeys"
+          }
+        }
+      }
+    },
+    "閉じる": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "雷雲で": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storms"
+          }
+        }
+      }
+    },
+    "雷雲と鷹から群れを守る": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guard the flock from storms and hawks"
+          }
+        }
+      }
+    },
+    "雷雲の中には置けません": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can't place wind in a storm cloud"
+          }
+        }
+      }
+    },
+    "雷雲を通ると 1 羽はぐれます。鷹は仲間から離れた小さな群れを狙います。はぐれた鳥は、次の空で拾えます。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storm clouds lose a bird. Hawks hunt small bunches that stray from the rest. Lost birds can be picked up in the next sky."
+          }
+        }
+      }
+    },
+    "雷雲を通ると 1 羽はぐれる。山にぶつかると 1 段上がる。上昇気流は勝手に上へ運ぶ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storm clouds lose a bird. Mountains lift you a row. Thermals lift on their own"
+          }
+        }
+      }
+    },
+    "雷雲を通ると、群れから 1 羽はぐれる": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flying through a storm cloud loses one bird"
+          }
+        }
+      }
+    },
+    "風": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Winds"
+          }
+        }
+      }
+    },
+    "風 いくつでも": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Winds: unlimited"
+          }
+        }
+      }
+    },
+    "風で群れを南へ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guide the flock south"
+          }
+        }
+      }
+    },
+    "風はタップで向きが変わる：上 → 下 → 追い風 → 外す": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a wind to turn it: up → down → tail → off"
+          }
+        }
+      }
+    },
+    "風も巻き戻しも無制限。景色をながめる旅もある": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlimited winds and rewinds, for slow sightseeing days"
+          }
+        }
+      }
+    },
+    "風を外す": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        }
+      }
+    },
+    "風を置く": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place winds"
+          }
+        }
+      }
+    },
+    "飛ばす": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fly"
+          }
+        }
+      }
+    },
+    "飛んでいます": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flying…"
+          }
+        }
+      }
+    },
+    "鳥の図鑑": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birds"
+          }
+        }
+      }
+    },
+    "鳥は自分では曲がらない。風を置いて導く": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birds never turn on their own. Your winds do"
+          }
+        }
+      }
+    },
+    "鷹に": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hawk"
+          }
+        }
+      }
+    },
+    "鷹のいるマスには置けません": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can't place wind on the hawk"
+          }
+        }
+      }
+    },
+    "鷹は、まわりに仲間がいない 3 羽以下の群れを狙う": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The hawk hunts bunches of 3 or fewer with no neighbors"
+          }
+        }
+      }
+    },
+    "鷹は点線の中で、まわりに仲間がいない 3 羽以下の群れから 1 羽さらう。群れを寄せて守ろう": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inside the dotted area, the hawk takes a bird from a lone bunch of 3 or fewer. Keep bunches close"
+          }
+        }
+      }
+    },
+    "鷹は点線の中で、まわりに仲間のいない 3 羽以下の群れから 1 羽さらう": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inside the dotted area, the hawk takes one bird from a lone bunch of 3 or fewer"
           }
         }
       }

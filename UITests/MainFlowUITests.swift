@@ -13,10 +13,31 @@ enum MainFlow {
     static let launchArguments: [String] = ["-uiTestFresh"]
 
     /// 1 操作ずつ。各操作のあとに撮る。
+    /// 案内 3 ページ → はじめての風（光るマスを 2 回タップして「下へ」→ 飛ばす）→ 結果 → 今日の旅の 1 区間目（風を 1 つ置いて回す → 飛ばす）
+    /// → 結果 → 次の空 → ホームへ → 旅の一覧 → 閉じる → 鳥の図鑑 → 閉じる → 設定 → Pro → 閉じる
     static let steps: [Step] = [
-        .tap("main.increment"),
-        .tap("main.increment"),
-        .tap("main.reset"),
+        .tap("main.onboardNext"),
+        .tap("main.onboardNext"),
+        .tap("main.onboardStart"),
+        .tap("main.today"),
+        .tapBoard(3, 1),
+        .tapBoard(3, 1),
+        .tap("main.fly"),
+        .tap("main.next"),
+        .tapBoard(0, 1),
+        .tapBoard(0, 1),
+        .tap("main.clear"),
+        .tapBoard(0, 5),
+        .tap("main.fly"),
+        .tap("main.next"),
+        .tap("main.quit"),
+        .tap("main.journeys"),
+        .tap("main.close"),
+        .tap("main.birds"),
+        .tap("main.close"),
+        .tap("main.settings"),
+        .tap("main.seePro"),
+        .tap("main.close"),
     ]
 }
 
@@ -27,12 +48,15 @@ enum Step {
     case swipeUp
     /// 待つ（秒）。動きの途中を撮るときに使う
     case wait(Double)
+    /// 空の盤（accessibilityIdentifier "board"）の、横 x・縦 y のマスをタップする（盤は横 9 × 縦 7 のマスと下の地上の帯 0.8 マス）
+    case tapBoard(Int, Int)
 
     var label: String {
         switch self {
         case .tap(let id): "tap-" + id.replacingOccurrences(of: ".", with: "_")
         case .swipeUp: "swipe-up"
         case .wait(let s): "wait-\(Int(s * 1000))ms"
+        case .tapBoard(let x, let y): "board-\(x)-\(y)"
         }
     }
 }
@@ -83,6 +107,11 @@ final class MainFlowUITests: XCTestCase {
             app.windows.firstMatch.swipeUp()
         case .wait(let seconds):
             _ = XCTWaiter.wait(for: [XCTestExpectation(description: "wait")], timeout: seconds)
+        case .tapBoard(let x, let y):
+            let board = app.descendants(matching: .any).matching(identifier: "board").firstMatch
+            XCTAssertTrue(board.waitForExistence(timeout: 10), "board が見つかりません")
+            let point = board.coordinate(withNormalizedOffset: CGVector(dx: (Double(x) + 0.5) / 9, dy: (Double(y) + 0.5) / 7.8))
+            point.tap()
         }
         // 動きが落ち着くのを少し待つ
         _ = XCTWaiter.wait(for: [XCTestExpectation(description: "settle")], timeout: 1.0)
