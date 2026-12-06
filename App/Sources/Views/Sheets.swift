@@ -178,7 +178,13 @@ struct ResultSheet: View {
                         }
                     }
                 }
-                if case .daily = s.kind {
+                if case .daily(let day) = s.kind {
+                    ShareLink(item: trf("わたりかぜ %@：%@ の群れ %d / 12 羽が南の湖に着いた %@", "Flockwind %1$@: %3$d of 12 birds (%2$@) reached the southern lake %4$@",
+                                        day, model.journey.species.name, s.birds, String(repeating: "🐦", count: max(0, min(12, s.birds))))) {
+                        Label(tr("旅の結果を送る", "Share the result"), systemImage: "square.and.arrow.up")
+                            .font(Theme.label(13, .bold))
+                    }
+                    .foregroundStyle(Theme.high)
                     Label(trf("%d 日つづけて旅をしています", "%d-day journey streak", s.streak), systemImage: "flame.fill")
                         .font(Theme.label(14, .bold)).foregroundStyle(Theme.sunDeep)
                     Text(tr("明日は別の鳥と、別の 7 つの空です", "Tomorrow brings new birds and seven new skies"))

@@ -120,6 +120,8 @@ enum FlightEvent: Hashable, Sendable {
     case arrived(count: Int)
     case missed(row: Int, count: Int)
     case bump(cell: Int)
+    /// 2 つの群れが同じマスでまとまった
+    case merged(cell: Int, size: Int)
 }
 
 struct FlightTick: Sendable {
@@ -231,6 +233,7 @@ enum Flight {
                 }
                 if let k = next.firstIndex(where: { $0.x == tx && $0.y == ty }) {
                     next[k].ids += ids
+                    events.append(.merged(cell: ty * W + tx, size: next[k].ids.count))
                 } else {
                     next.append(Group(x: tx, y: ty, ids: ids))
                 }

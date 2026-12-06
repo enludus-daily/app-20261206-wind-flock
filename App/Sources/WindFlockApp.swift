@@ -50,7 +50,7 @@ struct RootView: View {
                 .presentationDetents([.large])
                 .preferredColorScheme(.light)
         }
-        // 手応えの表（README）：置く・回す・ぶつかる・放す・雷雲・鷹・拾う・着く・はぐれる・全員・旅の終わり
+        // 手応えの表（README）：置く・回す・ぶつかる・放す・雷雲・鷹・拾う・まとまる・着く・はぐれる・全員・旅の終わり
         .sensoryFeedback(trigger: model.pressTick) { _, _ in model.hapticsOn ? .selection : nil }
         .sensoryFeedback(trigger: model.placeTick) { _, _ in model.hapticsOn ? .impact(flexibility: .soft, intensity: 0.6) : nil }
         .sensoryFeedback(trigger: model.turnTick) { _, _ in model.hapticsOn ? .impact(flexibility: .soft, intensity: 0.4) : nil }
@@ -61,6 +61,7 @@ struct RootView: View {
         .sensoryFeedback(trigger: model.pickTick) { _, _ in model.hapticsOn ? .impact(weight: .light, intensity: 0.7) : nil }
         .sensoryFeedback(trigger: model.arriveTick) { _, _ in model.hapticsOn ? .impact(flexibility: .soft, intensity: 0.5) : nil }
         .sensoryFeedback(trigger: model.missTick) { _, _ in model.hapticsOn ? .warning : nil }
+        .sensoryFeedback(trigger: model.mergeTick) { _, _ in model.hapticsOn ? .impact(weight: .light, intensity: 0.5) : nil }
         .sensoryFeedback(trigger: model.perfectTick) { _, _ in model.hapticsOn ? .success : nil }
         .sensoryFeedback(trigger: model.journeyTick) { _, _ in model.hapticsOn ? .impact(weight: .heavy, intensity: 1) : nil }
         .modifier(WideOverride(on: Launch.scene == "wide" || Launch.scene == "widehome"))

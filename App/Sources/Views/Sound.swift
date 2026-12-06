@@ -7,7 +7,7 @@ import AVFoundation
 final class Sound {
     static let shared = Sound()
 
-    enum Cue: Hashable { case tap, place, turn, remove, bump, launch, thunder, hawk, pick, arrive, miss, perfect, journey }
+    enum Cue: Hashable { case tap, place, turn, remove, bump, launch, thunder, hawk, pick, merge, arrive, miss, perfect, journey }
 
     static func play(_ cue: Cue, on: Bool) { shared.play(cue, on: on) }
 
@@ -25,7 +25,7 @@ final class Sound {
         case .tap, .turn, .remove, .bump: 0.28
         case .place: 0.32
         case .launch: 0.4
-        case .pick: 0.45
+        case .pick, .merge: 0.45
         case .arrive, .miss: 0.5
         case .thunder, .hawk: 0.6
         case .perfect, .journey: 0.75
@@ -96,6 +96,9 @@ final class Sound {
         case .pick:
             // チチッ
             return render(0.3, noise: 0, tones: [Tone(freq: 3100, amp: 0.07, decay: 40), Tone(freq: 3500, amp: 0.07, decay: 40, delay: 0.09)])
+        case .merge:
+            // 群れがまとまる：上がる 2 音のさえずり
+            return render(0.35, noise: 0, tones: [Tone(freq: 1760, amp: 0.07, decay: 18), Tone(freq: 2349, amp: 0.07, decay: 18, delay: 0.08)])
         case .arrive:
             // 水におりるポチャ＋さえずり
             return render(0.5, noise: 0.03, noiseDecay: 30, tones: [Tone(freq: 520, amp: 0.12, decay: 18, glide: 900), Tone(freq: 2900, amp: 0.05, decay: 20, delay: 0.16)])

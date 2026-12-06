@@ -81,6 +81,7 @@ final class AppModel {
     var arriveTick = 0
     var missTick = 0
     var perfectTick = 0
+    var mergeTick = 0
     var journeyTick = 0
 
     init(persists: Bool = true, now: Date = Date()) {
@@ -299,6 +300,8 @@ final class AppModel {
                 if !quiet { missTick += 1; Sound.play(.miss, on: soundOn) }
             case .bump:
                 if !quiet { bumpTick += 1 }
+            case .merged:
+                if !quiet { mergeTick += 1; Sound.play(.merge, on: soundOn) }
             }
         }
     }
