@@ -84,7 +84,7 @@ struct HomeView: View {
                     .font(Theme.title(20))
                     .foregroundStyle(Theme.ink)
                 Spacer()
-                Label(trf("%d 日つづけて", "%d-day streak", model.save.streak), systemImage: "flame.fill")
+                Label(model.save.streak > 0 ? trf("%d 日つづけて", "%d-day streak", model.save.streak) : tr("今日から続けよう", "Start a streak today"), systemImage: "flame.fill")
                     .font(Theme.label(12, .bold))
                     .foregroundStyle(Theme.sunDeep)
             }

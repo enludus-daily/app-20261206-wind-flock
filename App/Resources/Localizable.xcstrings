@@ -540,6 +540,17 @@
         }
       }
     },
+    "今日から続けよう": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a streak today"
+          }
+        }
+      }
+    },
     "今日の旅": {
       "extractionState": "manual",
       "localizations": {
