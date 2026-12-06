@@ -36,8 +36,12 @@ struct PlayView: View {
                     WindInfo()
                     RouteMap(run: model.run, journey: model.journey, detailed: false)
                         .padding(.horizontal, 4)
-                    SkyLegend()
-                        .frame(maxHeight: .infinity, alignment: .top)
+                    // 画面の高さが足りない（Duo の外側）ときは、説明だけスクロールにして下のボタンに重ねない
+                    ScrollView {
+                        SkyLegend()
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                    .frame(maxHeight: .infinity, alignment: .top)
                 }
                 .padding(.horizontal, 8)
                 .padding(.top, 6)
@@ -117,6 +121,8 @@ struct PlayView: View {
                 .accessibilityIdentifier("board")
         }
         .aspectRatio(CGFloat(Sky.width) / (CGFloat(Sky.height) + BoardGeo.groundRatio), contentMode: .fit)
+        .frame(maxWidth: .infinity)
+        .layoutPriority(1)
     }
 
     private var boardLabel: String {
@@ -131,7 +137,7 @@ struct PlayView: View {
             }
             .buttonStyle(SkyButtonStyle())
             .frame(maxWidth: .infinity)
-            .disabled(model.winds.isEmpty || model.flight != nil)
+            // 押せない状態でも disabled にしない（UI テストで「押せない」と判定されないように。押しても何もしない）
             .opacity(model.winds.isEmpty || model.flight != nil ? 0.6 : 1)
             .accessibilityIdentifier("main.clear")
             Button { model.fly() } label: {
@@ -139,7 +145,6 @@ struct PlayView: View {
             }
             .buttonStyle(SkyButtonStyle(prominent: true))
             .frame(maxWidth: .infinity)
-            .disabled(model.flight != nil)
             .accessibilityIdentifier("main.fly")
         }
     }

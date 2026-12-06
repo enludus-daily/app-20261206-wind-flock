@@ -107,9 +107,9 @@ struct SkyDataTests {
             #expect(r.arrived == 12, "sky \(i)")
             #expect(s.solution.count <= s.limit, "sky \(i)")
             #expect(s.solution.allSatisfy { s.placeable($0.0) }, "sky \(i)")
-            // 迷い鳥がいても全員着く
-            let st = Strays.place(lost: 3, in: s)
-            #expect(Flight.run(s, winds: s.solutionWinds, birds: 9, strays: st).arrived >= 9, "sky \(i)")
+            // 迷い鳥がいても、解き方で全員着く（迷い鳥のマスに 1 羽ずつ。scripts/sky と同じ確かめ方）
+            let st = Dictionary(uniqueKeysWithValues: s.strays.map { ($0, 1) })
+            #expect(Flight.run(s, winds: s.solutionWinds, birds: 12, strays: st).arrived >= 12, "sky \(i)")
         }
     }
 

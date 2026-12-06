@@ -24,8 +24,14 @@ struct OnboardingView: View {
                              text: tr("雷雲を通ると 1 羽はぐれます。鷹は仲間から離れた小さな群れを狙います。はぐれた鳥は、次の空で拾えます。", "Storm clouds lose a bird. Hawks hunt small bunches that stray from the rest. Lost birds can be picked up in the next sky."))
                     }
                 }
-                .id(model.onboardingPage)
-                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
+                .contentShape(Rectangle())
+                .gesture(DragGesture(minimumDistance: 30).onEnded { v in
+                    if v.translation.width < -40, model.onboardingPage < 2 {
+                        withAnimation(.easeOut(duration: 0.3)) { model.onboardingPage += 1 }
+                    } else if v.translation.width > 40, model.onboardingPage > 0 {
+                        withAnimation(.easeOut(duration: 0.3)) { model.onboardingPage -= 1 }
+                    }
+                })
                 HStack(spacing: 8) {
                     ForEach(0..<3, id: \.self) { i in
                         Capsule().fill(i == model.onboardingPage ? Theme.ink : Theme.ink.opacity(0.25))
@@ -53,13 +59,6 @@ struct OnboardingView: View {
                 .padding(.bottom, 12)
             }
         }
-        .gesture(DragGesture(minimumDistance: 30).onEnded { v in
-            if v.translation.width < -40, model.onboardingPage < 2 {
-                withAnimation(.easeOut(duration: 0.3)) { model.onboardingPage += 1 }
-            } else if v.translation.width > 40, model.onboardingPage > 0 {
-                withAnimation(.easeOut(duration: 0.3)) { model.onboardingPage -= 1 }
-            }
-        })
     }
 
     private func page(art: AnyView, kicker: String, title: String, text: String) -> some View {

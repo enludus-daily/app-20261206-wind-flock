@@ -113,9 +113,10 @@ struct SkyBoard: View {
     private func restBand(_ sky: Sky) -> some View {
         let top = CGFloat(sky.restTop) * geo.s, h = CGFloat(sky.restBot - sky.restTop + 1) * geo.s
         return ZStack(alignment: .trailing) {
-            LinearGradient(colors: [Theme.restLight.opacity(0), Theme.restLight.opacity(0.55)], startPoint: .leading, endPoint: .trailing)
-            Capsule().fill(Theme.rest).frame(width: geo.s * 0.16)
-                .overlay(Capsule().stroke(Color.white.opacity(0.8), lineWidth: 1.5))
+            LinearGradient(colors: [Theme.restLight.opacity(0), Theme.restLight.opacity(0.75)], startPoint: .leading, endPoint: .trailing)
+            Capsule().fill(Theme.rest).frame(width: geo.s * 0.26)
+                .overlay(Capsule().stroke(Color.white, lineWidth: 2))
+                .overlay(Image(systemName: "flag.fill").font(.system(size: geo.s * 0.16, weight: .bold)).foregroundStyle(.white))
                 .padding(.vertical, 4)
                 .padding(.trailing, 3)
         }
@@ -163,17 +164,21 @@ struct SkyBoard: View {
     }
 
     private func entryMarks(_ sky: Sky) -> some View {
-        let groups = Formation.groups(pattern: sky.pattern, entry: sky.entry, birds: model.run.birds)
-        return ForEach(Array(groups.enumerated()), id: \.offset) { _, g in
-            HStack(spacing: 1) {
-                BirdArt(species: model.journey.species, plumage: model.save.plumage, flap: 0.2, size: geo.s * 0.5)
-                Text(verbatim: "\(g.n)")
-                    .font(Theme.number(11))
+        // 同じ段から入る群れは 1 つの札にまとめる
+        var byRow: [Int: Int] = [:]
+        for g in Formation.groups(pattern: sky.pattern, entry: sky.entry, birds: model.run.birds) { byRow[g.y, default: 0] += g.n }
+        let rows = byRow.sorted { $0.key < $1.key }.map { (y: $0.key, n: $0.value) }
+        return ForEach(rows, id: \.y) { g in
+            HStack(spacing: 0) {
+                BirdArt(species: model.journey.species, plumage: model.save.plumage, flap: 0.25, size: geo.s * 0.6)
+                Text(verbatim: "×\(g.n)")
+                    .font(Theme.number(13))
                     .foregroundStyle(Theme.ink)
             }
-            .padding(.horizontal, 3)
-            .background(Capsule().fill(Theme.cloud.opacity(0.85)))
-            .position(x: geo.s * 0.36 + CGFloat(g.x + 1) * geo.s * 0.08, y: (CGFloat(g.y) + 0.5) * geo.s)
+            .padding(.trailing, 5)
+            .background(Capsule().fill(Theme.cloud.opacity(0.9)))
+            .overlay(Capsule().stroke(Theme.sun, lineWidth: 1.5))
+            .position(x: geo.s * 0.48, y: (CGFloat(g.y) + 0.5) * geo.s)
             .allowsHitTesting(false)
         }
     }
@@ -188,7 +193,7 @@ struct SkyBoard: View {
         let x = Double(b.x) + dx + (b.gone ? 0.6 : 0)
         let y = Double(b.y) + dy
         let flap = flying ? Double((model.tick + b.id) % 2) : 0.35
-        return BirdArt(species: model.journey.species, plumage: model.save.plumage, flap: flap, size: geo.s * 0.5)
+        return BirdArt(species: model.journey.species, plumage: model.save.plumage, flap: flap, size: geo.s * 0.62)
             .opacity(b.gone ? 0 : 1)
             .position(geo.center(x, y))
             .allowsHitTesting(false)
