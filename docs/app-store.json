@@ -1,21 +1,21 @@
 {
   "_doc": "App Store Connect に API で入れる情報（.github/workflows/asc.yml の metadata が読む）。文字数：name・subtitle 30、keywords 100（カンマ区切り）、promotionalText 170、description 4000。カテゴリの ID は EDUCATION・PRODUCTIVITY・UTILITIES・LIFESTYLE・HEALTH_AND_FITNESS など。審査への提出と App プライバシーの申告は本人が行う。",
   "locale": "ja",
-  "name": "",
-  "subtitle": "",
-  "primaryCategory": "",
+  "name": "わたりかぜ：風で渡り鳥を南へ",
+  "subtitle": "風を置いて群れを導くパズル",
+  "primaryCategory": "GAMES",
   "secondaryCategory": "",
   "supportUrl": "https://github.com/enludus-daily/app-20261206-wind-flock/issues",
   "privacyPolicyUrl": "https://github.com/enludus-daily/app-20261206-wind-flock/blob/main/PRIVACY.md",
-  "keywords": "",
-  "promotionalText": "",
-  "description": "",
-  "whatToTest": "",
+  "keywords": "パズル,渡り鳥,鳥,風,群れ,誘導,ロジック,頭脳,毎日,空,雷雲,鷹,ツル,ガン,ツバメ,脳トレ",
+  "promotionalText": "鳥は自分では曲がらない。空に風を置いて、雷雲と鷹から 12 羽の群れを守り、7 つの空をこえて南の湖へ。毎日ちがう鳥と空がやってきます。",
+  "description": "渡り鳥の群れは、左から右へまっすぐ飛ぶだけ。自分では向きを変えません。\nあなたは空のマスに「風」を置いて、群れを右の端の休み場へ導きます。\n\n■ 遊び方\n・空のマスをタップして風を置く。もう一度タップで向きが変わる：上 → 下 → 追い風 → 外す\n・上・下の風を通った群れは、ななめに 1 段動く。追い風は 2 マス進む\n・置ける風の数には限りがある\n・右の端の緑の帯（休み場）の段から抜けた鳥だけが着く\n\n■ 空のこわいもの\n・雷雲：通ると 1 羽はぐれる\n・鷹：仲間から離れた 3 羽以下の小さな群れから 1 羽さらう。群れを寄せて守ろう\n・山：ぶつかると 1 段上がる\n・上昇気流：置かなくても上へ運ぶ\n・はぐれた鳥は、次の空で待っている。通れば群れに戻る\n\n■ 7 つの空をこえる旅\n北の湿地の夜明けから、草原、田んぼ、大きな川、山あいの峠、夕方の海岸、そして南の湖の日暮れへ。12 羽のうち、何羽で着けるか。\n\n■ 毎日の旅\n日付ごとに、ちがう鳥とちがう 7 つの空。マガン・ツバメ・タンチョウ・オナガガモなど 12 種の鳥は、群れの形がそれぞれ違います（V 字・ばらけた群れ・ななめの列・2 つのかたまり）。続けた日・南へ着いた鳥・出会った鳥が積み上がります。\n\n■ すべての空が解ける\n168 の空は、どれも置ける風の数の中で 12 羽全員を休み場へ連れていけます。\n\n■ Pro（買い切り）\n・決まった旅が 1 → 4 本（海をわたる・峠をこえる・島づたいに）\n・過去 30 日の旅\n・羽の色 4 つ\n・のんびりモード（風も巻き戻しも無制限）\n今日の旅・はじめての渡り・続けた日・鳥の図鑑は、ずっと無料です。\n\n広告・アカウント・データの収集はありません。記録は端末の中だけに保存します。",
+  "whatToTest": "案内 3 ページ → ホームの「はじめての風を置く」→ はじめての空（光るマスを 2 回タップして「下へ」→ 飛ばす）→ 今日の旅（7 つの空）。風を置く・回す・外す、置けないマスの説明、飛ばす（雷雲・鷹・迷い鳥・休み場）、結果の巻き戻し（1 つの旅に 2 回）、旅の一覧、鳥の図鑑、設定 > Pro を見る（購入・復元）を確かめてください。",
   "en-US": {
-    "name": "",
-    "subtitle": "",
-    "keywords": "",
-    "promotionalText": "",
-    "description": ""
+    "name": "Flockwind: Migration Puzzle",
+    "subtitle": "Place winds, guide the flock",
+    "keywords": "puzzle,bird,birds,migration,wind,flock,logic,brain,daily,sky,geese,crane,swallow,hawk,storm,path",
+    "promotionalText": "Birds never turn on their own. Place winds, shield 12 birds from storms and hawks, and lead them across seven skies to the southern lake. New birds every day.",
+    "description": "A flock of migrating birds flies straight from left to right. It never turns on its own.\nYou place winds in the sky to guide the flock to the rest stop on the far right.\n\nHOW TO PLAY\n• Tap a cell to place wind. Tap again to turn it: up → down → tailwind → off\n• Up and Down shift a bunch one row diagonally. A tailwind carries it two cells\n• Winds are limited\n• Only birds leaving through the green rest band on the right arrive\n\nDANGERS IN THE SKY\n• Storm clouds: flying through one loses a bird\n• Hawks: take one bird from a small bunch (3 or fewer) that strays from the rest. Keep bunches close\n• Mountains: hitting one lifts the bunch a row\n• Thermals: lift birds up on their own\n• Lost birds wait in the next sky. Fly through to bring them back\n\nA JOURNEY ACROSS SEVEN SKIES\nFrom a northern marsh at dawn, over meadows, rice fields, a wide river, a mountain pass and an evening coast, to a southern lake at dusk. How many of your 12 will make it?\n\nA NEW JOURNEY EVERY DAY\nEach day brings a different bird and seven different skies. Twelve species, each with its own flock shape: a V, a loose flock, a slanting line, two bunches. Build your streak, your count of birds brought home, and your bird guide.\n\nEVERY SKY IS SOLVABLE\nAll 168 skies can be cleared with all 12 birds within the wind limit.\n\nPRO (ONE-TIME PURCHASE)\n• 1 → 4 set journeys (Over the Sea, Through the Passes, Island Hopping)\n• The last 30 days of journeys\n• 4 plumage colors\n• Relaxed mode (unlimited winds and rewinds)\nToday's journey, First Migration, your streak and the bird guide stay free forever.\n\nNo ads, no account, no data collection. Your progress stays on your device."
   }
 }

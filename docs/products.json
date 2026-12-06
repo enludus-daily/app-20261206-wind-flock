@@ -4,14 +4,22 @@
     {
       "type": "NON_CONSUMABLE",
       "productId": "com.enludus.daily.029.pro",
-      "referenceName": "Pro",
+      "referenceName": "Flockwind Pro",
       "price": 480,
       "familySharable": true,
-      "reviewNote": "Pro を買うと、すべての〇〇と詳しい振り返りが使えます。課金の画面は設定 > Pro から開けます。",
+      "reviewNote": "Pro を買うと、決まった旅 3 本（海をわたる・峠をこえる・島づたいに。21 の空）・過去 30 日の旅・羽の色 4 つ・のんびりモード（風も巻き戻しも無制限）が使えます。課金の画面は ホーム > 設定 > Pro を見る、旅の一覧の鍵のかかった旅、または旅を終えたあとの結果の画面から開けます。",
       "reviewScreenshot": "docs/iap/paywall.png",
       "localizations": [
-        {"locale": "ja", "name": "Pro", "description": "すべての〇〇と詳しい振り返り"},
-        {"locale": "en-US", "name": "Pro", "description": "All 〇〇 and detailed reviews"}
+        {
+          "locale": "ja",
+          "name": "わたりかぜ Pro",
+          "description": "旅が 4 本・過去 30 日の旅・羽の色・のんびり"
+        },
+        {
+          "locale": "en-US",
+          "name": "Flockwind Pro",
+          "description": "4 journeys, 30 past days, plumage, relaxed mode"
+        }
       ]
     }
   ]

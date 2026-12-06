@@ -1,36 +1,80 @@
-# daily-app-template
+# わたりかぜ：風で渡り鳥を南へ / Flockwind: Migration Puzzle
 
-enludus-daily で毎日作る iOS アプリ（SwiftUI）のテンプレート。テンプレートから作ったリポジトリでは、この README をそのアプリの説明に書き換える。
+渡り鳥の群れは、左から右へまっすぐ飛ぶだけ。自分では曲がらない。**空のマスに風（上・下・追い風）を置いて、雷雲と鷹から群れを守り、右の端の休み場へ導く**パズル。7 つの空（北の湿地 → 南の湖）をこえて、12 羽のうち何羽で着けるか。
 
-## 中身
+- だれの：通勤や寝る前に 5〜10 分、考えて解くパズルで一息つきたい人
+- 題材：「直接は動かさず、道具を置いて群れを導く」型 × 渡り鳥（監督の指示 enludus-daily/daily-ideas#81 の昼の企画。本人が選んだ）
+- Bundle ID：com.enludus.daily.029
 
-| パス | 役割 |
+## 遊び方（決まり）
+
+- 群れは毎刻、右へ 1 マス。いるマスの風：**上 → 右上、下 → 右下、追い風 → 右へ 2 マス**。上昇気流（地形）は上と同じ
+- 空のマスをタップ：置く → 向きを回す（上 → 下 → 追い風）→ 外す。置ける数は空ごとに決まっている
+- **雷雲**：入ると 1 羽はぐれる／**山**：入ろうとするとその列で 1 段上がる／**鷹**：まわり 1 マス（点線）で、まわりに仲間の群れがいない 3 羽以下の群れから 1 羽さらう（1 区間 1 回）
+- 同じマスの群れはまとまる。右の端を越えたとき、休み場（緑の帯）の段なら着く
+- はぐれた鳥は次の空の 2 つのマスで待つ。群れが通れば戻る
+- 巻き戻しは 1 つの旅に 2 回
+
+決まりは `App/Sources/Model/Flight.swift`（画面から切り離してテスト）と `scripts/sky/sim.go`（空を作る Go）で同じ。
+
+## 空（168）
+
+`scripts/sky` の Go で作って選ぶ（`go build -o gen . && ./gen gen 7 14 600 > all.jsonl && python3 select.py all.jsonl` → `App/Sources/Model/SkyData.swift`）。
+
+- 群れの形 4（V 字・ばらけた群れ・ななめの列・2 つのかたまり）× 区間 7 × 6 案。各組の 1 つ目が決まった旅、残り 5 つが毎日の旅の候補
+- 解き方：はぐれた群れの通り道に向きを直す風を足していく探索 → 要らない風を外す → 1 つ少ない風で解けないか深さを限って確かめる
+- **うれしい**：168 すべてで、置ける数以内の風で 12 羽が着く。風を置かないと着くのは 3 割以下（テストで全部確かめる）
+- **惜しい**：迷い鳥のマスの 59% が解き方の道の上（5〜7 割）
+- **怖い**：鷹のいる 108 の空で、でたらめに風を置くと 39% で 1 羽以上さらわれる（3〜5 割）
+
+## 手応えの表
+
+| できごと | 動き | 振動 | 音 |
+|---|---|---|---|
+| 押す（ボタン） | 0.97 倍に沈む・札が 3pt 下がる | selection | 軽いトン |
+| 風を置く | 矢印がばねで出る | impact soft 0.6 | 風のヒュッ |
+| 向きを回す | 矢印が入れかわる | impact soft 0.4 | シュッ |
+| 置けないマス | 理由の一文 | impact rigid 0.35 | コツ |
+| 群れを放す | 0.32 秒で 1 マス、翼が刻みごとに上下 | impact medium | 羽ばたき 4 拍 |
+| 雷雲 | 稲妻が光り 1 羽消える | impact heavy 0.9 | 雷のゴロッ |
+| 鷹 | 鷹が飛び去り 1 羽消える | error | 鷹のピーッ |
+| 迷い鳥を拾う | 群れに加わる | impact light | チチッ |
+| 休み場に着く | 右へ抜けて消える | impact soft | 水音＋さえずり |
+| 段ちがいで抜ける | 右へ抜けて消える | warning | 下がる音 |
+| 全員着いた／旅の終わり | 結果に 12 羽が湖に並ぶ | success／impact heavy | 4 音／上がる 5 音 |
+
+## 見た目
+
+高い空を横から。区間が進むと空の色が変わる（北の灰青の夜明け → 昼の青 → 南の金色の夕方）。下には地上の景色（湿地の葦・草原・田んぼの畔・川・峠・海岸の白波・湖）。雲は大きくやわらかい白、雷雲は紫に稲妻、風は白い流線の矢印、鳥は種類ごとの色のシルエットに白い腹の線。書体はまるい太字、ボタンは金と白のまるい札。
+
+## 課金（Pro 買い切り ¥480。`docs/products.json`・`Configuration.storekit`）
+
+- 無料：今日の旅（日付で鳥と 7 つの空）・はじめての渡り・続けた日・南へ着いた鳥・鳥の図鑑・はじめての風
+- Pro：決まった旅 3 本（海をわたる・峠をこえる・島づたいに。21 の空）・過去 30 日の旅・羽の色 4 つ・のんびり（風も巻き戻しも無制限）
+- 形は買い切り：空が毎月増え続けるわけではない（サブスクにする「続けて増える価値」がない）
+- 課金の画面は、旅を終えた結果・旅の一覧の鍵・設定からだけ。起動時には出さない
+
+### 勝算の表
+
+| 項目 | 内容 |
 |---|---|
-| `project.yml` | XcodeGen の spec。`.xcodeproj` はコミットしない |
-| `App/Sources/`, `Tests/` | ひな形のアプリとテスト（Swift Testing） |
-| `App/Resources/` | アイコン、アクセントカラー、`PrivacyInfo.xcprivacy` |
-| `.github/workflows/ci.yml` | push / PR で daily-actions の `ios-ci.yml` を呼ぶ（40 桁の SHA で固定） |
-| `.github/workflows/testflight.yml` | 手動（workflow_dispatch）で `ios-testflight.yml` を呼ぶ（アップロードのあと内部テストに配信） |
-| `.github/workflows/asc.yml` | 手動で `ios-asc.yml` を呼ぶ（App Store Connect に名前・説明などを入れる / 最新ビルドを配信） |
-| `docs/app-store.json`, `PRIVACY.md` | App Store Connect に入れる情報、プライバシーポリシー |
-| `scripts/pin-daily-actions.sh` | daily-actions の SHA を書き換える（整備用のセッションか本人だけ。自己 CI の成功を確かめる） |
-| `scripts/new-app.sh` | 名前・表示名・枠（Bundle ID）に書き換える |
-| `scripts/preflight-push.sh`, `.githooks/pre-push` | push の前の検査（秘密・個人情報）と1日の上限 |
-| `scripts/scan-sensitive.sh` | 検査の複製（正本は daily-actions/scan/。違うと CI が警告） |
-| `scripts/make-icon.py` | アイコンを作る（Pillow） |
-| `.claude/skills/` | dev-lifecycle / dev-judgment / dev-workflow（naki0227/useful-map から取得） |
-| `CLAUDE.md`, `docs/daily-runbook.md` | 毎日のセッションの決まりと手順 |
-| `docs/app-store.md` | 審査の危険・本人がすることの記録 |
+| 払う理由 3 つ | ①今日の旅では物足りない日に、ちがう鳥の旅を 3 本 ②忙しくて遊べなかった日の鳥に会える ③風の数を気にせず景色をながめたい日がある |
+| 比べたアプリ（2026-12-06、監督の調べ #81） | [Skyward Journey](https://apps.apple.com/us/app/-/id1436481090)：風の線を描いて迷い鳥を導く 1 タッチのアート系（置ける数・障害・解がない）／[Spirits](https://apps.apple.com/gb/app/spirits/id392492258)：風で葉の精を導く（2010 年から更新なし）／Gathering Sky：群れで飛ぶ雰囲気のゲーム（パズルではない） |
+| 値段の位置 | 有料のアート系ゲームの買い切りより安く、旅 3 本・過去 30 日・羽の色がつく。毎日のアプリの Pro の既定の範囲（¥300〜¥600）のまん中 |
+| 売上の幅 | 月 300 / 1,000 / 3,000 インストール × 有料化 2% × ¥480 × 0.85 ≒ **¥2,400 / ¥8,200 / ¥24,500** |
+| 弱点 | 決まりが新しい → はじめての空で「光るマスを 2 回タップ → 飛ばす」で 1 回体験させ、遊ぶ画面の下に、その空にあるものの説明を出す |
 
-## 手元（Mac）で開く
+## デモで見せる流れ（起動引数 `-demo`、約 18 秒）
 
-```sh
-brew install xcodegen   # CI は 2.46.0 で固定
-xcodegen generate
-open DailyApp.xcodeproj
-```
+1. ホーム：今日の鳥と旅の地図
+2. 今日の 1 つ目の空に、風を 1 つずつ置いて向きを回す
+3. 群れが風に乗って雷雲と鷹をよけ、右の端の休み場に全員が着く
 
-## 版
+## 撮影・UI テスト
 
-- Xcode 27.1（ランナー `xcode-27`。GitHub では Preview 扱い）、iOS 18.0 以降、iPhone だけ（iPhone Duo の内側の画面にも合わせる）、Swift 6
-- スキルの取得元：`naki0227/personal-knowledge`（Vault、private）の `templates/repo-bootstrap/.claude/skills/` を、本人の整備用セッションで写す（2026-11-05 に app-quality-bar を追加）
+- 起動引数 `-screenshotScene <名前>`（`_ja` で日本語）：onboarding・home・empty・tutorial・play・flight（飛ぶ途中）・strays（迷い鳥）・hawk・lost・result・journey（旅の終わり）・pro・journeys・birds・settings・paywall・howto・wide・widehome
+- `UITests/MainFlowUITests.swift`：案内 → はじめての風 → 今日の旅の 1 つ目の空 → 結果 → 次の空 → ホーム → 旅の一覧 → 図鑑 → 設定 → Pro
+
+## 作らなかったもの
+
+エディタ、オンラインのランキング、AI（Apple Intelligence は使わない）、鳥ごとの速さの違い（群れの形だけで違いを出した）、通知・ウィジェット。

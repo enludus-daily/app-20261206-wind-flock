@@ -8,6 +8,11 @@ private func sky(_ rows: [String], entry: Int = 3, rest: ClosedRange<Int> = 0...
 
 private let empty = Array(repeating: ".........", count: 7)
 
+private func isArrival(_ e: FlightEvent) -> Bool {
+    if case .arrived = e { return true }
+    return false
+}
+
 struct FlightRuleTests {
     @Test func birdsFlyStraightWithoutWind() {
         // 2 つのかたまり（入る段 3 → 2 段目と 4 段目）。休み場が 2 段目だけなら、2 段目の 8 羽だけ着く
@@ -30,8 +35,8 @@ struct FlightRuleTests {
         #expect(a.arrived == 12 && b.arrived == 12)
         #expect(b.ticks.count < a.ticks.count || b.ticks.count == a.ticks.count)
         // 追い風を通った群れは、通らない群れより 1 刻み早く右の端に着く
-        let lead = b.ticks.firstIndex { $0.events.contains { if case .arrived = $0 { true } else { false } } }
-        let leadA = a.ticks.firstIndex { $0.events.contains { if case .arrived = $0 { true } else { false } } }
+        let lead = b.ticks.firstIndex { $0.events.contains(where: isArrival) }
+        let leadA = a.ticks.firstIndex { $0.events.contains(where: isArrival) }
         #expect((lead ?? 99) < (leadA ?? 0))
     }
 

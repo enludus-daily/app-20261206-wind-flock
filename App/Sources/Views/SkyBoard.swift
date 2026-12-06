@@ -40,8 +40,14 @@ struct SkyBoard: View {
         let flight = model.flight
         let tick = model.tick
         let past = flight.map { Array($0.ticks.prefix(tick + 1)).flatMap(\.events) } ?? []
-        let goneHawks = Set(past.compactMap { if case .hawk(let h, _, _) = $0 { h } else { nil } })
-        let picked = Set(past.compactMap { if case .picked(let c, _) = $0 { c } else { nil } })
+        let goneHawks = Set(past.compactMap { e -> Int? in
+            if case .hawk(let h, _, _) = e { return h }
+            return nil
+        })
+        let picked = Set(past.compactMap { e -> Int? in
+            if case .picked(let c, _) = e { return c }
+            return nil
+        })
         ZStack(alignment: .topLeading) {
             SkyBackdrop(sky: sky, geo: geo)
                 .equatable()
@@ -194,7 +200,7 @@ struct SkyBackdrop: View, Equatable {
     let sky: Sky
     let geo: BoardGeo
 
-    static func == (a: SkyBackdrop, b: SkyBackdrop) -> Bool {
+    nonisolated static func == (a: SkyBackdrop, b: SkyBackdrop) -> Bool {
         a.sky.rows == b.sky.rows && a.sky.tier == b.sky.tier && a.sky.restTop == b.sky.restTop && a.geo.s == b.geo.s
     }
 
