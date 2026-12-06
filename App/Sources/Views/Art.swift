@@ -102,24 +102,34 @@ struct BoltShape: Shape {
     }
 }
 
-/// 鷹（翼を広げて輪を描く姿を上から）
+/// 鷹（翼を大きく広げて輪を描く姿を下から）。指のように分かれた翼の先と扇の尾
 struct HawkShape: Shape {
     func path(in r: CGRect) -> Path {
         var p = Path()
         let cx = r.midX, cy = r.midY, w = r.width, h = r.height
-        p.move(to: CGPoint(x: cx, y: cy - h * 0.32))
-        p.addQuadCurve(to: CGPoint(x: cx - w * 0.5, y: cy - h * 0.05), control: CGPoint(x: cx - w * 0.2, y: cy - h * 0.3))
-        p.addLine(to: CGPoint(x: cx - w * 0.36, y: cy + h * 0.06))
-        p.addLine(to: CGPoint(x: cx - w * 0.42, y: cy + h * 0.1))
-        p.addQuadCurve(to: CGPoint(x: cx - w * 0.08, y: cy + h * 0.1), control: CGPoint(x: cx - w * 0.2, y: cy + h * 0.02))
-        p.addLine(to: CGPoint(x: cx - w * 0.14, y: cy + h * 0.42))
-        p.addLine(to: CGPoint(x: cx + w * 0.14, y: cy + h * 0.42))
-        p.addLine(to: CGPoint(x: cx + w * 0.08, y: cy + h * 0.1))
-        p.addQuadCurve(to: CGPoint(x: cx + w * 0.42, y: cy + h * 0.1), control: CGPoint(x: cx + w * 0.2, y: cy + h * 0.02))
-        p.addLine(to: CGPoint(x: cx + w * 0.36, y: cy + h * 0.06))
-        p.addLine(to: CGPoint(x: cx + w * 0.5, y: cy - h * 0.05))
-        p.addQuadCurve(to: CGPoint(x: cx, y: cy - h * 0.32), control: CGPoint(x: cx + w * 0.2, y: cy - h * 0.3))
+        // 頭
+        p.addEllipse(in: CGRect(x: cx - w * 0.06, y: cy - h * 0.40, width: w * 0.12, height: h * 0.16))
+        // 体
+        p.addEllipse(in: CGRect(x: cx - w * 0.08, y: cy - h * 0.28, width: w * 0.16, height: h * 0.52))
+        // 尾（扇）
+        p.move(to: CGPoint(x: cx - w * 0.05, y: cy + h * 0.18))
+        p.addLine(to: CGPoint(x: cx - w * 0.13, y: cy + h * 0.46))
+        p.addQuadCurve(to: CGPoint(x: cx + w * 0.13, y: cy + h * 0.46), control: CGPoint(x: cx, y: cy + h * 0.54))
+        p.addLine(to: CGPoint(x: cx + w * 0.05, y: cy + h * 0.18))
         p.closeSubpath()
+        // 翼（左右）。前の縁は少し上がり、先は指のように 3 本
+        for side in [-1.0, 1.0] {
+            let sx = CGFloat(side)
+            p.move(to: CGPoint(x: cx + sx * w * 0.06, y: cy - h * 0.16))
+            p.addQuadCurve(to: CGPoint(x: cx + sx * w * 0.42, y: cy - h * 0.20), control: CGPoint(x: cx + sx * w * 0.24, y: cy - h * 0.30))
+            p.addLine(to: CGPoint(x: cx + sx * w * 0.50, y: cy - h * 0.14))
+            p.addLine(to: CGPoint(x: cx + sx * w * 0.42, y: cy - h * 0.10))
+            p.addLine(to: CGPoint(x: cx + sx * w * 0.49, y: cy - h * 0.04))
+            p.addLine(to: CGPoint(x: cx + sx * w * 0.40, y: cy - h * 0.02))
+            p.addLine(to: CGPoint(x: cx + sx * w * 0.45, y: cy + h * 0.06))
+            p.addQuadCurve(to: CGPoint(x: cx + sx * w * 0.06, y: cy + h * 0.10), control: CGPoint(x: cx + sx * w * 0.24, y: cy + h * 0.14))
+            p.closeSubpath()
+        }
         return p
     }
 }

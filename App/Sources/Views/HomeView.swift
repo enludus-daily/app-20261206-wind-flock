@@ -8,7 +8,7 @@ struct HomeView: View {
 
     var body: some View {
         ZStack {
-            HighSky(tier: 2)
+            HighSky(tier: 2).equatable()
             if sizeClass == .regular {
                 HStack(alignment: .top, spacing: 20) {
                     VStack(spacing: 16) {
@@ -47,6 +47,7 @@ struct HomeView: View {
                         .padding(.horizontal, 16)
                         .padding(.top, 10)
                         .padding(.bottom, 6)
+                        .background(BottomFade(color: Theme.sky(2).1))
                 }
             }
         }

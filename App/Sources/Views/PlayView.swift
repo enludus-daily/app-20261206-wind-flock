@@ -8,7 +8,7 @@ struct PlayView: View {
 
     var body: some View {
         ZStack {
-            HighSky(tier: model.sky.tier)
+            HighSky(tier: model.sky.tier).equatable()
             if sizeClass == .regular {
                 HStack(alignment: .top, spacing: 18) {
                     VStack(spacing: 10) {
@@ -16,13 +16,14 @@ struct PlayView: View {
                         bannerView
                         board
                         WindInfo()
+                        SkyLegend()
+                        Spacer(minLength: 0)
                     }
                     VStack(spacing: 14) {
                         RouteMap(run: model.run, journey: model.journey, detailed: true)
                             .cloudCard()
-                        SkyLegend()
-                        controls
                         Spacer(minLength: 0)
+                        controls
                     }
                     .frame(width: 300)
                 }
@@ -48,8 +49,9 @@ struct PlayView: View {
                 .safeAreaInset(edge: .bottom) {
                     controls
                         .padding(.horizontal, 16)
-                        .padding(.top, 8)
+                        .padding(.top, 10)
                         .padding(.bottom, 6)
+                        .background(BottomFade(color: Theme.sky(model.sky.tier).1))
                 }
             }
         }
@@ -316,5 +318,19 @@ struct SkyLegend: View {
                         tr("前の区間ではぐれた鳥。通ると群れに戻る", "Birds lost last leg. Fly through to bring them back")))
         }
         return out
+    }
+}
+
+/// 下に固定したボタンの下地（空の色へなじむ帯。スクロールした文字がボタンの間から見えないように）
+struct BottomFade: View {
+    let color: Color
+    var body: some View {
+        VStack(spacing: 0) {
+            LinearGradient(colors: [color.opacity(0), color], startPoint: .top, endPoint: .bottom).frame(height: 14)
+            color
+        }
+        .padding(.top, -14)
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
     }
 }

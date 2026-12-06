@@ -6,7 +6,7 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            HighSky(tier: [0, 2, 5][min(2, model.onboardingPage)])
+            HighSky(tier: [0, 2, 5][min(2, model.onboardingPage)]).equatable()
             VStack(spacing: 0) {
                 Group {
                     switch model.onboardingPage {
