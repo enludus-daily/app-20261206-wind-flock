@@ -69,7 +69,7 @@ struct PlayView: View {
                     .background(Circle().fill(Theme.cloud))
             }
             .accessibilityLabel(tr("ホームへ戻る", "Back to home"))
-            .accessibilityIdentifier("main.quit")
+            .accessibilityIdentifier(model.activeSheet == nil ? "main.quit" : "")
             VStack(alignment: .leading, spacing: 1) {
                 Text(model.title)
                     .font(Theme.label(12, .bold))
@@ -141,13 +141,13 @@ struct PlayView: View {
             .frame(maxWidth: .infinity)
             // 押せない状態でも disabled にしない（UI テストで「押せない」と判定されないように。押しても何もしない）
             .opacity(model.winds.isEmpty || model.flight != nil ? 0.6 : 1)
-            .accessibilityIdentifier("main.clear")
+            .accessibilityIdentifier(model.activeSheet == nil ? "main.clear" : "")
             Button { model.fly() } label: {
                 Label(model.flying ? tr("飛んでいます", "Flying…") : tr("飛ばす", "Fly"), systemImage: "bird.fill")
             }
             .buttonStyle(SkyButtonStyle(prominent: true))
             .frame(maxWidth: .infinity)
-            .accessibilityIdentifier("main.fly")
+            .accessibilityIdentifier(model.activeSheet == nil ? "main.fly" : "")
         }
     }
 }

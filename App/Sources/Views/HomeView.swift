@@ -195,7 +195,7 @@ struct HomeView: View {
             .background(RoundedRectangle(cornerRadius: Theme.radiusM, style: .continuous).fill(Theme.cloud.opacity(0.92)))
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier(id)
+        .accessibilityIdentifier(model.activeSheet == nil ? id : "")
     }
 
     private var startButton: some View {
@@ -214,6 +214,6 @@ struct HomeView: View {
             Label(title, systemImage: "bird.fill")
         }
         .buttonStyle(SkyButtonStyle(prominent: true))
-        .accessibilityIdentifier("main.today")
+        .accessibilityIdentifier(model.activeSheet == nil ? "main.today" : "")
     }
 }

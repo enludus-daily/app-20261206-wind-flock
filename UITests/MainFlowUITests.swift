@@ -37,6 +37,7 @@ enum MainFlow {
         .tap("main.close"),
         .tap("main.settings"),
         .tap("main.seePro"),
+        .wait(1),
         .tap("main.close"),
     ]
 }

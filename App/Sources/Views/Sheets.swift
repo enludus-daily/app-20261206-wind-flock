@@ -195,7 +195,7 @@ struct ResultSheet: View {
                         .font(Theme.body(13)).foregroundStyle(Theme.inkSoft)
                 }
                 if !model.isPro && s.kind != .tutorial {
-                    Button { model.activeSheet = .paywall } label: {
+                    Button { model.switchSheet(to: .paywall) } label: {
                         Label(tr("ほかの 3 つの旅と、過去 30 日の旅を見る", "See 3 more journeys and the last 30 days"), systemImage: "map")
                             .font(Theme.label(13, .bold))
                     }
@@ -362,7 +362,7 @@ struct SettingsSheet: View {
                             Toggle(tr("効果音", "Sound effects"), isOn: $model.soundOn)
                             Toggle(tr("振動", "Haptics"), isOn: $model.hapticsOn)
                             Toggle(isOn: Binding(get: { model.relaxed && model.isPro }, set: { v in
-                                if model.isPro { model.relaxed = v } else { model.activeSheet = .paywall }
+                                if model.isPro { model.relaxed = v } else { model.switchSheet(to: .paywall) }
                             })) {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(tr("のんびり（風も巻き戻しも無制限）", "Relaxed (unlimited winds & rewinds)"))
@@ -393,9 +393,9 @@ struct SettingsSheet: View {
                             }
                         }
                     }
-                    Button { model.activeSheet = .howto } label: { Label(tr("遊び方", "How to play"), systemImage: "questionmark.circle") }
+                    Button { model.switchSheet(to: .howto) } label: { Label(tr("遊び方", "How to play"), systemImage: "questionmark.circle") }
                         .buttonStyle(SkyButtonStyle())
-                    Button { model.activeSheet = .paywall } label: { Label(model.isPro ? tr("Pro（購入済み）", "Pro (purchased)") : tr("Pro を見る", "See Pro"), systemImage: "sun.max.fill") }
+                    Button { model.switchSheet(to: .paywall) } label: { Label(model.isPro ? tr("Pro（購入済み）", "Pro (purchased)") : tr("Pro を見る", "See Pro"), systemImage: "sun.max.fill") }
                         .buttonStyle(SkyButtonStyle())
                         .accessibilityIdentifier("main.seePro")
                     Text(tr("記録はこの端末の中だけに保存します。集めて送ることはありません。", "Your progress stays on this device. Nothing is collected or sent."))

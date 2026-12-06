@@ -132,13 +132,13 @@ final class AppModel {
     }
 
     func startRoute(_ i: Int) {
-        guard i == 0 || isPro else { activeSheet = .paywall; return }
+        guard i == 0 || isPro else { switchSheet(to: .paywall); return }
         activeSheet = nil
         begin(.route(i))
     }
 
     func startPast(_ day: String) {
-        guard isPro else { activeSheet = .paywall; return }
+        guard isPro else { switchSheet(to: .paywall); return }
         activeSheet = nil
         begin(.daily(day))
     }
@@ -399,13 +399,23 @@ final class AppModel {
         if !isPro, case .route(let i) = journey.kind, i != 0, screen == .play { screen = .home }
     }
 
+    /// シートから別のシートへ（閉じきってから開く。2 枚のシートが同時に残らないように）
+    func switchSheet(to sheet: SheetKind) {
+        pressTick += 1
+        activeSheet = nil
+        Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(450))
+            self?.activeSheet = sheet
+        }
+    }
+
     func finishOnboarding() {
         pressTick += 1
         onboarded = true
     }
 
     func setPlumage(_ id: Int) {
-        guard id == 0 || isPro else { activeSheet = .paywall; return }
+        guard id == 0 || isPro else { switchSheet(to: .paywall); return }
         pressTick += 1
         save.plumage = id
     }
